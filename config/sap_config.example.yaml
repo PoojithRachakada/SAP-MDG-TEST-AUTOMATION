@@ -1,0 +1,182 @@
+# SAP MDG Test Automation Configuration
+# Copy this file to sap_config.yaml and update with your values
+
+# SAP System Configuration
+sap:
+  url: "https://your-sap-system.com:port"
+  client: "100"
+  language: "EN"
+  
+# User Credentials (Use environment variables for passwords)
+users:
+  requestor:
+    username: "REQUESTOR_USER"
+    password: "${SAP_REQUESTOR_PASSWORD}"
+    role: "requestor"
+  
+  approver:
+    username: "APPROVER_USER"
+    password: "${SAP_APPROVER_PASSWORD}"
+    role: "approver"
+  
+  data_steward:
+    username: "STEWARD_USER"
+    password: "${SAP_STEWARD_PASSWORD}"
+    role: "data_steward"
+  
+  admin:
+    username: "ADMIN_USER"
+    password: "${SAP_ADMIN_PASSWORD}"
+    role: "admin"
+
+# Workflow Configuration
+workflows:
+  material_master:
+    transaction: "MDG_BS_MAT"
+    change_request_type: "MAT_CR"
+    entity_type: "MAT"
+    approval_levels: 1
+    timeout: 300
+    
+  customer_master:
+    transaction: "MDG_BS_BP"
+    change_request_type: "BP_CR"
+    entity_type: "BP"
+    approval_levels: 2
+    timeout: 300
+    
+  vendor_master:
+    transaction: "MDG_BS_BP_VENDOR"
+    change_request_type: "VENDOR_CR"
+    entity_type: "VENDOR"
+    approval_levels: 2
+    timeout: 300
+    
+  supplier_master:
+    transaction: "MDG_BS_SUPPLIER"
+    change_request_type: "SUPPLIER_CR"
+    entity_type: "SUPPLIER"
+    approval_levels: 1
+    timeout: 300
+
+# Test Data Configuration
+test_data:
+  material:
+    prefix: "TEST-MAT-"
+    material_types:
+      - "FERT"  # Finished Product
+      - "HALB"  # Semi-Finished Product
+      - "ROH"   # Raw Material
+    base_units:
+      - "EA"    # Each
+      - "KG"    # Kilogram
+      - "L"     # Liter
+    material_groups:
+      - "001"
+      - "002"
+      - "003"
+  
+  customer:
+    prefix: "TEST-CUST-"
+    countries:
+      - "US"
+      - "GB"
+      - "DE"
+      - "IN"
+    customer_groups:
+      - "Z001"
+      - "Z002"
+
+# Browser Configuration
+browser:
+  type: "chrome"  # chrome, firefox, edge
+  headless: false
+  window_size: "1920x1080"
+  implicit_wait: 10
+  page_load_timeout: 30
+  screenshot_on_failure: true
+  screenshot_path: "./screenshots"
+
+# Reporting Configuration
+reporting:
+  enabled: true
+  output_dir: "./reports"
+  formats:
+    - "html"
+    - "json"
+    - "allure"
+  screenshot_on_failure: true
+  video_recording: false
+  
+# AI Configuration
+ai:
+  enabled: true
+  provider: "openai"
+  model: "gpt-4"
+  temperature: 0.3
+  max_tokens: 2000
+  
+# Performance Configuration
+performance:
+  parallel_execution: true
+  max_workers: 5
+  retry_count: 3
+  retry_delay: 2
+  
+# Database Configuration
+database:
+  enabled: true
+  type: "postgresql"
+  host: "localhost"
+  port: 5432
+  database: "sap_mdg_tests"
+  username: "postgres"
+  password: "${DB_PASSWORD}"
+  
+# Redis Configuration (for caching and job queue)
+redis:
+  enabled: true
+  host: "localhost"
+  port: 6379
+  db: 0
+  password: "${REDIS_PASSWORD}"
+  
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "./logs/sap_mdg_automation.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+  
+# Notification Configuration
+notifications:
+  enabled: false
+  email:
+    enabled: false
+    smtp_host: "smtp.gmail.com"
+    smtp_port: 587
+    username: "your-email@example.com"
+    password: "${EMAIL_PASSWORD}"
+    recipients:
+      - "team@example.com"
+  slack:
+    enabled: false
+    webhook_url: "${SLACK_WEBHOOK_URL}"
+    channel: "#test-automation"
+  teams:
+    enabled: false
+    webhook_url: "${TEAMS_WEBHOOK_URL}"
+
+# CI/CD Integration
+ci_cd:
+  enabled: false
+  jenkins:
+    url: "http://jenkins.example.com"
+    job_name: "sap-mdg-tests"
+  github_actions:
+    enabled: false
+  azure_devops:
+    enabled: false
+
+# Made with Bob

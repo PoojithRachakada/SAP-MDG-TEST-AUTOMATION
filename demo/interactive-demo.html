@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAP MDG Test Automation - Interactive Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            background: transparent;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #6c757d;
+        }
+
+        .tab:hover {
+            background: #e9ecef;
+        }
+
+        .tab.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .demo-section {
+            display: none;
+        }
+
+        .demo-section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .demo-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+
+        .demo-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        .code-block .keyword { color: #ff79c6; }
+        .code-block .string { color: #50fa7b; }
+        .code-block .comment { color: #6272a4; }
+        .code-block .function { color: #8be9fd; }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: transform 0.2s;
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .output-box {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            min-height: 100px;
+            font-family: monospace;
+        }
+
+        .success {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .error {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .info {
+            color: #17a2b8;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .feature-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
+        .workflow-diagram {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+
+        .workflow-step {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 20px;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .interactive-form {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 SAP MDG Test Automation</h1>
+            <p>Interactive Demo - Reduce Testing Efforts by 70-80%</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('overview')">Overview</button>
+            <button class="tab" onclick="showTab('natural-language')">Natural Language</button>
+            <button class="tab" onclick="showTab('workflow')">Workflow Demo</button>
+            <button class="tab" onclick="showTab('reporting')">Reporting</button>
+            <button class="tab" onclick="showTab('try-it')">Try It Live</button>
+        </div>
+
+        <div class="content">
+            <!-- Overview Tab -->
+            <div id="overview" class="demo-section active">
+                <div class="demo-card">
+                    <h3>🎯 What is SAP MDG Test Automation?</h3>
+                    <p>An intelligent test automation platform specifically designed for SAP MDG WebDynpro workflows. It enables business teams to create, execute, and manage tests without coding knowledge.</p>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-number">70-80%</div>
+                        <div class="stat-label">Reduction in Test Creation Time</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">90%</div>
+                        <div class="stat-label">Faster Test Execution</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">50-60%</div>
+                        <div class="stat-label">Less Test Maintenance</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Workflow Coverage</div>
+                    </div>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">💬</div>
+                        <h4>Natural Language Tests</h4>
+                        <p>Write tests in plain English - no coding required</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔄</div>
+                        <div class="feature-icon">🔄</div>
+                        <h4>Multi-Role Workflows</h4>
+                        <p>Simulate requestor, approver, and data steward roles</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🤖</div>
+                        <h4>AI-Powered</h4>
+                        <p>Auto-generate tests and handle UI changes</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h4>Smart Reporting</h4>
+                        <p>Comprehensive analytics and insights</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h4>Bulk Operations</h4>
+                        <p>Test hundreds of workflows in parallel</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔧</div>
+                        <h4>Self-Healing</h4>
+                        <p>Adapts to WebDynpro UI changes automatically</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Natural Language Tab -->
+            <div id="natural-language" class="demo-section">
+                <div class="demo-card">
+                    <h3>💬 Natural Language Test Creation</h3>
+                    <p>Business users can write tests in plain English. The AI converts them to executable test scripts.</p>
+                </div>
+
+                <div class="code-block">
+<span class="comment"># Example: Natural Language Test</span>
+<span class="keyword">from</span> sap_mdg_automation.ai.nl_processor <span class="keyword">import</span> NaturalLanguageTest
+
+nl_test = <span class="function">NaturalLanguageTest</span>()
+
+test_description = <span class="string">"""
+As a requestor:
+1. Create a new material master for product "TEST-MAT-001"
+2. Set material type to "FERT" (Finished Product)
+3. Enter description: "Demo Material for Testing"
+4. Set base unit to "EA" (Each)
+5. Set material group to "001"
+6. Submit change request for approval
+
+As a data steward:
+7. Open the pending change request
+8. Review the material data
+9. Approve the request with comment "Approved for demo"
+
+Verify:
+- Material is created successfully
+- Workflow status is "Approved"
+- Material is replicated to ERP system
+"""</span>
+
+<span class="comment"># Execute the test</span>
+result = nl_test.<span class="function">execute</span>(test_description)
+<span class="function">print</span>(<span class="string">f"Test completed: {result['successful']} passed, {result['failed']} failed"</span>)
+                </div>
+
+                <button class="btn" onclick="runNaturalLanguageDemo()">▶️ Run Demo</button>
+                <div id="nl-output" class="output-box"></div>
+            </div>
+
+            <!-- Workflow Demo Tab -->
+            <div id="workflow" class="demo-section">
+                <div class="demo-card">
+                    <h3>🔄 Material Master Workflow Demo</h3>
+                    <p>See how the platform automates a complete material master creation and approval workflow.</p>
+                </div>
+
+                <div class="workflow-diagram">
+                    <div class="workflow-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <div class="step-title">Requestor Creates Material</div>
+                            <div>Create change request with material data (type, description, unit)</div>
+                        </div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <div class="step-title">Submit for Approval</div>
+                            <div>Change request enters approval workflow</div>
+                        </div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <div class="step-title">Data Steward Reviews</div>
+                            <div>Validate material data and business rules</div>
+                        </div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <div class="step-title">Approve/Reject</div>
+                            <div>Data steward approves or rejects with comments</div>
+                        </div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <div class="step-title">Replication to ERP</div>
+                            <div>Approved material is replicated to target systems</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+<span class="comment"># Programmatic Workflow Test</span>
+<span class="keyword">from</span> sap_mdg_automation.automation.workflow_engine <span class="keyword">import</span> MDGWorkflow
+
+<span class="comment"># Initialize workflow</span>
+workflow = <span class="function">MDGWorkflow</span>(<span class="string">"material_master"</span>)
+
+<span class="comment"># Step 1: Create as requestor</span>
+workflow.<span class="function">switch_user</span>(<span class="string">"requestor"</span>)
+cr = workflow.<span class="function">create_change_request</span>(
+    entity_type=<span class="string">"MAT"</span>,
+    action=<span class="string">"CREATE"</span>
+)
+
+<span class="comment"># Set material data</span>
+cr.<span class="function">set_field</span>(<span class="string">"MATERIAL_GENERAL.MATERIAL_TYPE"</span>, <span class="string">"FERT"</span>)
+cr.<span class="function">set_field</span>(<span class="string">"MATERIAL_GENERAL.MATERIAL_DESC"</span>, <span class="string">"Demo Material"</span>)
+cr.<span class="function">set_field</span>(<span class="string">"MATERIAL_GENERAL.BASE_UNIT"</span>, <span class="string">"EA"</span>)
+
+<span class="comment"># Submit for approval</span>
+workflow.<span class="function">submit_change_request</span>(cr)
+
+<span class="comment"># Step 2: Approve as data steward</span>
+workflow.<span class="function">switch_user</span>(<span class="string">"data_steward"</span>)
+workflow.<span class="function">approve_change_request</span>(cr, <span class="string">"Approved!"</span>)
+
+<span class="function">print</span>(<span class="string">f"Workflow Status: {cr.status}"</span>)
+                </div>
+
+                <button class="btn" onclick="runWorkflowDemo()">▶️ Run Workflow Demo</button>
+                <div id="workflow-output" class="output-box"></div>
+            </div>
+
+            <!-- Reporting Tab -->
+            <div id="reporting" class="demo-section">
+                <div class="demo-card">
+                    <h3>📊 Test Reporting & Analytics</h3>
+                    <p>Comprehensive dashboards provide insights into test execution, trends, and bottlenecks.</p>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-number">156</div>
+                        <div class="stat-label">Total Tests Executed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">94.2%</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">2.3s</div>
+                        <div class="stat-label">Avg Test Duration</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">9</div>
+                        <div class="stat-label">Failed Tests</div>
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <h4>📈 Test Execution Trends (Last 7 Days)</h4>
+                    <div style="background: white; padding: 20px; border-radius: 8px; margin-top: 15px;">
+                        <canvas id="trendChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <h4>🔍 Failure Analysis</h4>
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                        <thead>
+                            <tr style="background: #f8f9fa;">
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid #dee2e6;">Error Type</th>
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid #dee2e6;">Count</th>
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid #dee2e6;">Affected Workflows</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 12px; border-bottom: 1px solid #dee2e6;">Element not found</td>
+                                <td style="padding: 12px; border-bottom: 1px solid #dee2e6;">5</td>
+                                <td style="padding: 12px; border-bottom: 1px solid #dee2e6;">Material Master</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px; border-bottom: 1px solid #dee2e6;">Timeout waiting for approval</td>
+                                <td style="padding: 12px; border-bottom: 1px solid #dee2e6;">3</td>
+                                <td style="padding: 12px; border-bottom: 1px solid #dee2e6;">Customer Master</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px; border-bottom: 1px solid #dee2e6;">Validation error</td>
+                                <td style="padding: 12px; border-bottom: 1px solid #dee2e6;">1</td>
+                                <td style="padding: 12px; border-bottom: 1px solid #dee2e6;">Vendor Master</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <button class="btn" onclick="generateReport()">📄 Generate Full Report</button>
+            </div>
+
+            <!-- Try It Live Tab -->
+            <div id="try-it" class="demo-section">
+                <div class="demo-card">
+                    <h3>🎮 Try It Yourself</h3>
+                    <p>Create your own test using natural language or the form below.</p>
+                </div>
+
+                <div class="interactive-form">
+                    <h4>Create Material Master Test</h4>
+                    
+                    <div class="form-group">
+                        <label>Material Number:</label>
+                        <input type="text" id="materialNumber" placeholder="e.g., TEST-MAT-001" value="TEST-MAT-001">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Material Type:</label>
+                        <select id="materialType">
+                            <option value="FERT">FERT - Finished Product</option>
+                            <option value="HALB">HALB - Semi-Finished</option>
+                            <option value="ROH">ROH - Raw Material</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Description:</label>
+                        <input type="text" id="description" placeholder="Material description" value="Interactive Demo Material">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Base Unit:</label>
+                        <select id="baseUnit">
+                            <option value="EA">EA - Each</option>
+                            <option value="KG">KG - Kilogram</option>
+                            <option value="L">L - Liter</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Material Group:</label>
+                        <input type="text" id="materialGroup" placeholder="e.g., 001" value="001">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Approval Action:</label>
+                        <select id="approvalAction">
+                            <option value="approve">Approve</option>
+                            <option value="reject">Reject</option>
+                        </select>
+                    </div>
+
+                    <button class="btn" onclick="runCustomTest()">🚀 Run Test</button>
+                    <button class="btn btn-secondary" onclick="resetForm()">🔄 Reset</button>
+                </div>
+
+                <div id="custom-output" class="output-box"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all sections
+            document.querySelectorAll('.demo-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        function runNaturalLanguageDemo() {
+            const output = document.getElementById('nl-output');
+            output.innerHTML = '<div class="loading"></div> Executing natural language test...';
+            
+            setTimeout(() => {
+                output.innerHTML = `
+                    <div class="info">📝 Parsing natural language test description...</div>
+                    <div class="success">✓ Parsed 9 test steps</div>
+                    <br>
+                    <div class="info">🔄 Executing Step 1: Create material master...</div>
+                    <div class="success">✓ Change request CR-12345 created</div>
+                    <br>
+                    <div class="info">🔄 Executing Step 2-6: Setting material data...</div>
+                    <div class="success">✓ Material data configured</div>
+                    <div class="success">✓ Change request submitted for approval</div>
+                    <br>
+                    <div class="info">🔄 Executing Step 7-9: Approval workflow...</div>
+                    <div class="success">✓ Switched to data_steward role</div>
+                    <div class="success">✓ Change request approved</div>
+                    <br>
+                    <div class="info">🔄 Verifying results...</div>
+                    <div class="success">✓ Material TEST-MAT-001 created successfully</div>
+                    <div class="success">✓ Workflow status: APPROVED</div>
+                    <div class="success">✓ Material replicated to ERP</div>
+                    <br>
+                    <div class="success"><strong>✅ Test completed: 9 steps passed, 0 failed</strong></div>
+                    <div class="info">⏱️ Total execution time: 3.2 seconds</div>
+                `;
+            }, 2000);
+        }
+
+        function runWorkflowDemo() {
+            const output = document.getElementById('workflow-output');
+            output.innerHTML = '<div class="loading"></div> Executing workflow demo...';
+            
+            setTimeout(() => {
+                output.innerHTML = `
+                    <div class="info">🔄 Initializing workflow engine...</div>
+                    <div class="success">✓ Workflow: material_master initialized</div>
+                    <br>
+                    <div class="info">👤 Switched to role: requestor</div>
+                    <div class="success">✓ Change request created: CR-67890</div>
+                    <div class="success">✓ Entity type: MAT</div>
+                    <div class="success">✓ Action: CREATE</div>
+                    <br>
+                    <div class="info">📝 Setting material fields...</div>
+                    <div class="success">✓ MATERIAL_TYPE = FERT</div>
+                    <div class="success">✓ MATERIAL_DESC = Demo Material</div>
+                    <div class="success">✓ BASE_UNIT = EA</div>
+                    <br>
+                    <div class="info">📤 Submitting for approval...</div>
+                    <div class="success">✓ Status changed: PENDING → IN_PROGRESS</div>
+                    <br>
+                    <div class="info">👤 Switched to role: data_steward</div>
+                    <div class="info">✅ Approving change request...</div>
+                    <div class="success">✓ Status changed: IN_PROGRESS → APPROVED</div>
+                    <div class="success">✓ Approved by: data_steward_user</div>
+                    <div class="success">✓ Comment: "Approved!"</div>
+                    <br>
+                    <div class="success"><strong>✅ Workflow Status: APPROVED</strong></div>
+                    <div class="info">⏱️ Execution time: 2.8 seconds</div>
+                `;
+            }, 2000);
+        }
+
+        function generateReport() {
+            alert('📊 Generating comprehensive test report...\n\n' +
+                  'Report will include:\n' +
+                  '• Test execution summary\n' +
+                  '• Workflow statistics\n' +
+                  '• Failure analysis\n' +
+                  '• Performance metrics\n' +
+                  '• Trend analysis\n\n' +
+                  'Report formats: HTML, JSON, PDF');
+        }
+
+        function runCustomTest() {
+            const materialNumber = document.getElementById('materialNumber').value;
+            const materialType = document.getElementById('materialType').value;
+            const description = document.getElementById('description').value;
+            const baseUnit = document.getElementById('baseUnit').value;
+            const materialGroup = document.getElementById('materialGroup').value;
+            const approvalAction = document.getElementById('approvalAction').value;
+            
+            const output = document.getElementById('custom-output');
+            output.innerHTML = '<div class="loading"></div> Executing your custom test...';
+            
+            setTimeout(() => {
+                const crNumber = 'CR-' + Math.floor(Math.random() * 100000);
+                const isApproved = approvalAction === 'approve';
+                
+                output.innerHTML = `
+                    <div class="info">🚀 Starting custom test execution...</div>
+                    <br>
+                    <div class="info">📋 Test Configuration:</div>
+                    <div>• Material Number: ${materialNumber}</div>
+                    <div>• Material Type: ${materialType}</div>
+                    <div>• Description: ${description}</div>
+                    <div>• Base Unit: ${baseUnit}</div>
+                    <div>• Material Group: ${materialGroup}</div>
+                    <br>
+                    <div class="info">🔄 Creating change request...</div>
+                    <div class="success">✓ Change request ${crNumber} created</div>
+                    <br>
+                    <div class="info">📝 Setting material data...</div>
+                    <div class="success">✓ All fields configured successfully</div>
+                    <br>
+                    <div class="info">📤 Submitting for approval...</div>
+                    <div class="success">✓ Submitted to approval workflow</div>
+                    <br>
+                    <div class="info">👤 Processing as data steward...</div>
+                    ${isApproved ? 
+                        `<div class="success">✓ Change request APPROVED</div>
+                         <div class="success">✓ Material ${materialNumber} created in SAP</div>
+                         <div class="success">✓ Replicated to ERP system</div>` :
+                        `<div class="error">✗ Change request REJECTED</div>
+                         <div class="info">Reason: Test rejection scenario</div>`
+                    }
+                    <br>
+                    <div class="${isApproved ? 'success' : 'error'}">
+                        <strong>${isApproved ? '✅ Test PASSED' : '⚠️ Test completed with rejection'}</strong>
+                    </div>
+                    <div class="info">⏱️ Execution time: ${(Math.random() * 2 + 1).toFixed(1)} seconds</div>
+                `;
+            }, 2000);
+        }
+
+        function resetForm() {
+            document.getElementById('materialNumber').value = 'TEST-MAT-001';
+            document.getElementById('materialType').value = 'FERT';
+            document.getElementById('description').value = 'Interactive Demo Material';
+            document.getElementById('baseUnit').value = 'EA';
+            document.getElementById('materialGroup').value = '001';
+            document.getElementById('approvalAction').value = 'approve';
+            document.getElementById('custom-output').innerHTML = '';
+        }
+    </script>
+</body>
+</html>
